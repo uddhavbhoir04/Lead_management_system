@@ -254,7 +254,4 @@ Implemented in `backend/app/Helpers/lead_access_helper.php`:
 
 ---
 
-## 20. Known Limitations
 
-- `php`, `composer`, and `mysql` were not installed in the development environment used to generate this codebase, so backend runtime initialization (`composer create-project`, `php spark migrate`, `php spark db:seed`) and live API tests in `TESTING.md` remain **Not Executed**.
-- Because `composer create-project` was not run, `backend/composer.lock` does not exist yet (it will be generated when you run `composer require firebase/php-jwt`).
