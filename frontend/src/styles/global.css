@@ -1,0 +1,108 @@
+html,
+body {
+  font-family: var(--lf-font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--lf-body);
+  background-color: var(--lf-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--lf-heading);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+a {
+  color: var(--lf-primary);
+  transition: color var(--lf-transition);
+}
+
+a:hover {
+  color: var(--lf-primary-hover);
+}
+
+.form-control,
+.form-select {
+  background-color: #ffffff;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  font-size: 14px;
+  color: var(--lf-heading);
+  padding: 0.55rem 0.85rem;
+  transition: border-color var(--lf-transition), box-shadow var(--lf-transition), background-color var(--lf-transition);
+}
+
+.form-control-sm,
+.form-select-sm {
+  padding: 0.38rem 0.65rem;
+  font-size: 13px;
+}
+
+.form-control:hover:not(:disabled):not(:focus),
+.form-select:hover:not(:disabled):not(:focus) {
+  border-color: #cbd5e1;
+  background-color: #fcfdff;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--lf-primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+}
+
+.input-group:focus-within .input-group-text,
+.input-group:focus-within .form-control,
+.input-group:focus-within .btn {
+  border-color: var(--lf-primary);
+}
+
+.input-group:focus-within {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+  border-radius: var(--lf-radius-sm);
+}
+
+.input-group:focus-within .form-control {
+  box-shadow: none;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lf-heading);
+  margin-bottom: 6px;
+}
+
+.btn {
+  border-radius: var(--lf-radius-sm);
+  font-weight: 500;
+  font-size: 14px;
+  transition: all var(--lf-transition);
+}
+
+.modal.show,
+.modal.d-block {
+  animation: lfModalFade 180ms ease-out;
+}
+
+@keyframes lfModalFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "info": {
+    "_postman_id": "lms-api-collection-v1",
+    "name": "Lead Management System API",
+    "description": "Complete API collection for Lead Management System (CodeIgniter 4 + MySQL 8 + JWT).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.environment.set('token', json.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@lms.com\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "GET Current User (Me)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Metrics",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/dashboard", "host": ["{{baseUrl}}"], "path": ["dashboard"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lookups",
+      "item": [
+        {
+          "name": "GET Active Sources",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/lookup/sources", "host": ["{{baseUrl}}"], "path": ["lookup", "sources"] }
+          }
+        },
+        {
+          "name": "GET Active Statuses",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/lookup/statuses", "host": ["{{baseUrl}}"], "path": ["lookup", "statuses"] }
+          }
+        },
+        {
+          "name": "GET Permitted Creators",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/lookup/users", "host": ["{{baseUrl}}"], "path": ["lookup", "users"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Users",
+      "item": [
+        {
+          "name": "GET List Users",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/users?search=&role=&is_active=", "host": ["{{baseUrl}}"], "path": ["admin", "users"] }
+          }
+        },
+        {
+          "name": "POST Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New User\",\n  \"email\": \"newuser@lms.com\",\n  \"password\": \"Password@123\",\n  \"role\": \"user\",\n  \"team_id\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/users", "host": ["{{baseUrl}}"], "path": ["admin", "users"] }
+          }
+        },
+        {
+          "name": "PUT Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated User\",\n  \"email\": \"newuser@lms.com\",\n  \"role\": \"user\",\n  \"team_id\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/users/4", "host": ["{{baseUrl}}"], "path": ["admin", "users", "4"] }
+          }
+        },
+        {
+          "name": "PATCH Toggle User Status",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/admin/users/4/status", "host": ["{{baseUrl}}"], "path": ["admin", "users", "4", "status"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Teams",
+      "item": [
+        {
+          "name": "GET List Teams",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/teams", "host": ["{{baseUrl}}"], "path": ["admin", "teams"] }
+          }
+        },
+        {
+          "name": "POST Create Team",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sales Team West\"\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/teams", "host": ["{{baseUrl}}"], "path": ["admin", "teams"] }
+          }
+        },
+        {
+          "name": "PUT Update Team",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sales Team West Updated\"\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/teams/1", "host": ["{{baseUrl}}"], "path": ["admin", "teams", "1"] }
+          }
+        },
+        {
+          "name": "POST Assign Team Member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"user_id\": 4\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/teams/1/members", "host": ["{{baseUrl}}"], "path": ["admin", "teams", "1", "members"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Sources",
+      "item": [
+        {
+          "name": "GET List Sources",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/sources", "host": ["{{baseUrl}}"], "path": ["admin", "sources"] }
+          }
+        },
+        {
+          "name": "POST Create Source",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"LinkedIn\"\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/sources", "host": ["{{baseUrl}}"], "path": ["admin", "sources"] }
+          }
+        },
+        {
+          "name": "PUT Update Source",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"LinkedIn Ads\"\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/sources/4", "host": ["{{baseUrl}}"], "path": ["admin", "sources", "4"] }
+          }
+        },
+        {
+          "name": "PATCH Toggle Source Status",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/admin/sources/4/status", "host": ["{{baseUrl}}"], "path": ["admin", "sources", "4", "status"] }
+          }
+        },
+        {
+          "name": "DELETE Unused Source",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/admin/sources/4", "host": ["{{baseUrl}}"], "path": ["admin", "sources", "4"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Statuses",
+      "item": [
+        {
+          "name": "GET List Statuses",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/admin/statuses", "host": ["{{baseUrl}}"], "path": ["admin", "statuses"] }
+          }
+        },
+        {
+          "name": "POST Create Status",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demo Scheduled\"\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/statuses", "host": ["{{baseUrl}}"], "path": ["admin", "statuses"] }
+          }
+        },
+        {
+          "name": "PUT Update Status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demo Booked\"\n}" },
+            "url": { "raw": "{{baseUrl}}/admin/statuses/7", "host": ["{{baseUrl}}"], "path": ["admin", "statuses", "7"] }
+          }
+        },
+        {
+          "name": "PATCH Toggle Status",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/admin/statuses/7/status", "host": ["{{baseUrl}}"], "path": ["admin", "statuses", "7", "status"] }
+          }
+        },
+        {
+          "name": "DELETE Unused Status",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/admin/statuses/7", "host": ["{{baseUrl}}"], "path": ["admin", "statuses", "7"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "item": [
+        {
+          "name": "GET List Leads (Paginated + Filtered)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/leads?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["leads"] }
+          }
+        },
+        {
+          "name": "POST Create Lead",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rohan Test\",\n  \"country_code\": \"+91\",\n  \"phone\": \"9811009999\",\n  \"source_id\": 1,\n  \"status_id\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/leads", "host": ["{{baseUrl}}"], "path": ["leads"] }
+          }
+        },
+        {
+          "name": "GET Lead Details",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/leads/1", "host": ["{{baseUrl}}"], "path": ["leads", "1"] }
+          }
+        },
+        {
+          "name": "PUT Update Lead",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Mehta Updated\",\n  \"country_code\": \"+91\",\n  \"phone\": \"9811001001\",\n  \"source_id\": 2\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/leads/1", "host": ["{{baseUrl}}"], "path": ["leads", "1"] }
+          }
+        },
+        {
+          "name": "DELETE Soft Delete Lead",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/leads/1", "host": ["{{baseUrl}}"], "path": ["leads", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Follow-ups & History",
+      "item": [
+        {
+          "name": "POST Add Follow-up",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 3,\n  \"type\": \"Call\",\n  \"message\": \"Discussed enterprise pricing.\",\n  \"next_interaction_date\": \"2026-12-25 14:00:00\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/leads/2/follow-ups", "host": ["{{baseUrl}}"], "path": ["leads", "2", "follow-ups"] }
+          }
+        },
+        {
+          "name": "GET Lead History",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/leads/2/history", "host": ["{{baseUrl}}"], "path": ["leads", "2", "history"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CSV Import & Export",
+      "item": [
+        {
+          "name": "GET Download Import Template",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/leads/import-template", "host": ["{{baseUrl}}"], "path": ["leads", "import-template"] }
+          }
+        },
+        {
+          "name": "POST Import CSV",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/leads/import", "host": ["{{baseUrl}}"], "path": ["leads", "import"] }
+          }
+        },
+        {
+          "name": "GET Export CSV",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/leads/export", "host": ["{{baseUrl}}"], "path": ["leads", "export"] }
+          }
+        }
+      ]
+    }
+  ]
+}

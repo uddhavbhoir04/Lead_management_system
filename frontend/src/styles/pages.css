@@ -1,0 +1,71 @@
+/* Split-Screen Login */
+.login-split {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background-color: var(--lf-card);
+}
+
+.login-hero {
+  background: linear-gradient(135deg, #eef2ff 0%, #dbeafe 55%, #fce7f3 100%);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-hero-mockup {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: var(--lf-radius-lg);
+  padding: 20px;
+  box-shadow: var(--lf-shadow-md);
+  max-width: 440px;
+}
+
+.login-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background-color: #ffffff;
+}
+
+.login-form-box {
+  width: 100%;
+  max-width: 390px;
+}
+
+/* Dashboard Welcome Banner */
+.welcome-banner {
+  background: var(--lf-grad-welcome);
+  border: 1px solid #dbeafe;
+  border-radius: var(--lf-radius-md);
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.08);
+  pointer-events: none;
+}
+
+.welcome-deco-circle.circle-1 {
+  width: 160px;
+  height: 160px;
+  right: -30px;
+  top: -50px;
+}
+
+.welcome-deco-circle.circle-2 {
+  width: 100px;
+  height: 100px;
+  right: 90px;
+  bottom: -40px;
+  background: rgba(96, 165, 250, 0.12);
+}
