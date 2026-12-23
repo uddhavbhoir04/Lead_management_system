@@ -11,28 +11,10 @@ frontend/.vite/
 *.log
 npm-debug.log*
 
-# PHP / CodeIgniter 4 Backend
-backend/vendor/
-backend_temp/
-backend/.phpunit.result.cache
-backend/build/
-backend/writable/cache/*
-backend/writable/debugbar/*
-backend/writable/logs/*
-backend/writable/session/*
-backend/writable/uploads/*
-!backend/writable/cache/.gitkeep
-!backend/writable/cache/index.html
-!backend/writable/debugbar/.gitkeep
-!backend/writable/logs/.gitkeep
-!backend/writable/logs/index.html
-!backend/writable/session/.gitkeep
-!backend/writable/uploads/.gitkeep
-
-/INTERVIEW_GUIDE.md
-
-# OS & Editor files
+node_modules/
+dist/
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+.env.test
