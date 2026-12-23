@@ -18,7 +18,7 @@ function HomePage() {
       setErrorMessage(
         error.response?.data?.message ||
           error.message ||
-          'Unable to reach the CodeIgniter 4 backend.'
+          'Unable to reach the Node.js backend.'
       );
     }
   }
@@ -46,7 +46,7 @@ function HomePage() {
           setErrorMessage(
             error.response?.data?.message ||
               error.message ||
-              'Unable to reach the CodeIgniter 4 backend.'
+              'Unable to reach the Node.js backend.'
           );
         }
       });
@@ -69,7 +69,7 @@ function HomePage() {
 
               <p className="text-muted">
                 Phase 1 setup check: verifying connection between React (port 5173)
-                and CodeIgniter 4 REST API (port 8080).
+                and Node.js REST API (port 8080).
               </p>
 
               <div className="border rounded p-3 mb-3 bg-light">
